@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rohit Kumar • AI & Data Science Launchpad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Rohit Kumar's AI & Data Science Launchpad – a premium cohort-based program to become a job-ready AI & Data Science Engineer in 12 weeks."
+  />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #020617;
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --card-border: rgba(148, 163, 184, 0.28);
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-danger: #f97373;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 28px 80px rgba(15, 23, 42, 0.9);
+      --nav-height: 74px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 40%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Background blobs */
+    .bg-orbit {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bg-orbit::before,
+    .bg-orbit::after,
+    .bg-orbit span {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(60px);
+      opacity: 0.6;
+      animation: float 18s ease-in-out infinite alternate;
+    }
+
+    .bg-orbit::before {
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, #38bdf8, transparent 65%);
+      top: -120px;
+      left: -80px;
+    }
+
+    .bg-orbit::after {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, #a855f7, transparent 70%);
+      bottom: -160px;
+      right: -90px;
+      animation-delay: 3s;
+    }
+
+    .bg-orbit span {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #22c55e, transparent 70%);
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -40%);
+      opacity: 0.4;
+      animation-duration: 22s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(40px, -60px, 0);
+      }
+    }
+
+    /* Layout */
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 64px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.96),
+        rgba(15, 23, 42, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 18px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e0f2fe, #38bdf8 45%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #020617;
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.75);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text span:first-child {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .logo-text span:last-child {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 18px 50px rgba(56, 189, 248, 0.6);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 22px 60px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-subtle {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    main {
+      margin-top: 18px;
+    }
+
+    section {
+      margin-top: 54px;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.1fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-badge-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #dcfce7, #22c55e 45%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.8);
+      color: #020617;
+      font-size: 11px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-title span.gradient {
+      background: linear-gradient(120deg, #e0f2fe, #38bdf8, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-pill {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill strong {
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .hero-note i {
+      color: #22c55e;
+    }
+
+    /* Course summary card */
+    .hero-right {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.33), transparent 60%),
+        rgba(15, 23, 42, 0.96);
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .course-ribbon {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--muted);
+      backdrop-filter: blur(14px);
+    }
+
+    .course-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr);
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .course-main h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .course-main p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .course-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+      font-size: 11px;
+    }
+
+    .course-chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+    }
+
+    .course-points {
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .course-points span i {
+      margin-right: 6px;
+      color: var(--accent);
+    }
+
+    .course-price-box {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 10px 12px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-row .label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .price-row .strike {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    .price-row .price {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .course-tag-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--muted);
+    }
+
+    .course-cta-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .course-cta-box small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Generic card */
+    .card {
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11px;
+    }
+
+    .chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+    }
+
+    .timeline-item strong {
+      font-size: 12px;
+    }
+
+    .timeline-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .timeline-item ul {
+      margin: 4px 0 0;
+      padding-left: 14px;
+      list-style: disc;
+    }
+
+    .timeline-item li {
+      margin-bottom: 2px;
+    }
+
+    /* Curriculum tabs */
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 3px;
+      font-size: 11px;
+    }
+
+    .pill-tab {
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      cursor: pointer;
+      font: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .pill-tab.active {
+      background: rgba(15, 23, 42, 1);
+      color: var(--text);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+    }
+
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .list li i {
+      font-size: 10px;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .list li span {
+      color: var(--muted);
+    }
+
+    .badge-inline {
+      display: inline-flex;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 11px;
+      margin-left: 5px;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .project-card {
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top, rgba(148, 163, 184, 0.15), rgba(15, 23, 42, 0.98));
+      padding: 10px 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .project-card:hover::after {
+      opacity: 1;
+    }
+
+    .project-emoji {
+      font-size: 18px;
+    }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: 10px;
+    }
+
+    .project-tag {
+      border-radius: 999px;
+      padding: 3px 6px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--muted);
+    }
+
+    /* AI Advisor */
+    .ai-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .ai-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-tag i {
+      font-size: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .ai-output {
+      margin-top: 10px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ai-output strong {
+      color: var(--text);
+    }
+
+    .ai-chat-bubble {
+      border-radius: 18px;
+      padding: 10px 12px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-size: 12px;
+    }
+
+    /* YouTube */
+    .youtube-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .yt-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .yt-badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.8);
+      color: #fecaca;
+      background: rgba(15, 23, 42, 0.96);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .yt-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .yt-card {
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top, rgba(248, 113, 113, 0.4), rgba(15, 23, 42, 0.98));
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .yt-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
+    }
+
+    .yt-thumb {
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .yt-thumb i {
+      font-size: 20px;
+      color: #fee2e2;
+    }
+
+    .yt-thumb::after {
+      content: "Watch on YouTube";
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 2px 6px;
+      font-size: 9px;
+      color: #e5e7eb;
+    }
+
+    .yt-title {
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .yt-meta {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .testimonial-card {
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.98);
+      padding: 10px 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #f97316, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #020617;
+    }
+
+    .stars {
+      font-size: 10px;
+      color: #fbbf24;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .testimonial-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Contact / Enroll */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-list li i {
+      width: 16px;
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    footer a {
+      color: var(--muted);
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Utils */
+    .mt-6 {
+      margin-top: 6px;
+    }
+    .mt-8 {
+      margin-top: 8px;
+    }
+    .mt-10 {
+      margin-top: 10px;
+    }
+    .text-sm {
+      font-size: 12px;
+    }
+    .text-xs {
+      font-size: 11px;
+    }
+    .text-muted {
+      color: var(--muted);
+    }
+    .highlight {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero,
+      .course-card,
+      .about-grid,
+      .curriculum-grid,
+      .ai-grid,
+      .youtube-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav {
+        padding-inline: 12px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .yt-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-right {
+        margin-top: 4px;
+      }
+
+      .course-ribbon {
+        position: static;
+        display: inline-flex;
+        margin-bottom: 6px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 26px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+
+      .projects-grid,
+      .yt-card-grid,
+      .testimonials-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-cta .btn-outline {
+        display: none;
+      }
+
+      .page {
+        padding-inline: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-orbit"><span></span></div>
+
+<header>
+  <nav class="nav">
+    <div class="nav-left">
+      <div class="logo-orb">R</div>
+      <div class="logo-text">
+        <span>Rohit AI</span>
+        <span>AI & Data Science Launchpad</span>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="#course">Course</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#ai-advisor">AI Advisor</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#projects">Projects</a>
+      <a href="#enroll">Enroll</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="#enroll" class="btn btn-outline">
+        <i class="fa-regular fa-circle-play"></i> Free Orientation
+      </a>
+      <a href="#enroll" class="btn btn-primary">
+        Enroll Now
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <!-- HERO / COURSE -->
+  <section id="course">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <div class="hero-badge-dot">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          AI-first, cohort-based Launchpad for future Data Scientists
+        </div>
+
+        <h1 class="hero-title">
+          Become a <span class="gradient">Job-Ready AI &amp; Data Science Engineer</span> in 12 Weeks.
+        </h1>
+
+        <p class="hero-subtitle">
+          Learn directly with Rohit Kumar from Jabalpur, an AI &amp; Data Science coach who has built real
+          ML models, transformer NLP systems, RAG chatbots and analytics dashboards. This is not just theory –
+          you’ll ship portfolio projects that hiring managers actually care about.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <strong>4+ Real AI Projects</strong>
+            <span>Transformers, RAG, dashboards &amp; more</span>
+          </div>
+          <div class="stat-pill">
+            <strong>Beginner Friendly</strong>
+            <span>Python &amp; data from scratch</span>
+          </div>
+          <div class="stat-pill">
+            <strong>Portfolio + Career</strong>
+            <span>Resume, LinkedIn, GitHub ready</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#enroll" class="btn btn-primary">
+            <i class="fa-solid fa-rocket"></i>
+            Join Next Cohort
+          </a>
+          <a href="#curriculum" class="btn btn-outline">
+            <i class="fa-solid fa-diagram-project"></i>
+            View Full Curriculum
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <i class="fa-solid fa-shield-heart"></i>
+          <span>Built around real internships, RAG chatbots and dashboards – not just slides.</span>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="Course summary">
+        <div class="course-ribbon">
+          <i class="fa-regular fa-calendar-check"></i>&nbsp; Next Cohort: Jan 2026
+        </div>
+        <div class="course-card">
+          <div class="course-main">
+            <h2>AI &amp; Data Science Launchpad</h2>
+            <p>
+              A premium, mentor-led program that takes you from Python basics to building and showcasing
+              real ML, NLP and RAG-based systems with dashboards and deployment fundamentals.
+            </p>
+
+            <div class="course-chips">
+              <span class="course-chip">Python &amp; SQL</span>
+              <span class="course-chip">Machine Learning</span>
+              <span class="course-chip">Transformers &amp; NLP</span>
+              <span class="course-chip">RAG Chatbots</span>
+              <span class="course-chip">Dashboards &amp; Deployment</span>
+            </div>
+
+            <div class="course-points">
+              <span>
+                <i class="fa-solid fa-check-circle"></i>
+                Guided by real experience as a Data Science Intern &amp; AI Development Trainee.
+              </span>
+              <span>
+                <i class="fa-solid fa-check-circle"></i>
+                Designed for beginners &amp; intermediates aiming for job-ready portfolios.
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <div class="course-price-box">
+              <div class="price-row">
+                <div class="label">Launch Offer • Limited seats</div>
+                <div>
+                  <span class="strike">₹24,999</span>
+                  <span class="price">₹9,999</span>
+                </div>
+              </div>
+              <div class="course-tags">
+                <span class="course-tag-pill">
+                  <i class="fa-solid fa-laptop-code"></i> Live + Recorded
+                </span>
+                <span class="course-tag-pill">
+                  <i class="fa-solid fa-user-group"></i> Small Cohort
+                </span>
+                <span class="course-tag-pill">
+                  <i class="fa-solid fa-briefcase"></i> Placement-Oriented
+                </span>
+              </div>
+              <div class="course-cta-box">
+                <button class="btn btn-primary" type="button" onclick="scrollToSection('enroll')">
+                  Reserve My Seat
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <small>
+                  <i class="fa-solid fa-clock"></i>
+                  100% refund if you don’t like the first live class. No questions asked.
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Instructor</div>
+        <h2 class="section-title">Learn directly from Rohit Kumar</h2>
+      </div>
+      <p class="section-subtitle">
+        Based in Jabalpur, Rohit has turned his journey through internships, AI projects and dashboards
+        into a structured path for learners who want to break into AI &amp; Data roles.
+      </p>
+    </div>
+
+    <div class="card about-grid">
+      <div>
+        <p class="text-sm">
+          I’m <span class="highlight">Rohit Kumar</span>, an AI &amp; Data Science Coach and hands-on Data
+          Engineer / ML Professional. I hold a B.Tech in Information Technology from Jabalpur Engineering
+          College, and I’ve worked as a Data Science Intern and AI Development Trainee where I built real
+          machine learning models, transformer-based NLP systems, RAG chatbots, and dashboards.
+        </p>
+        <p class="text-sm mt-8">
+          My experience ranges from fine-tuning transformer models like T5, building RAG chatbots with
+          vector databases and LangChain, to creating Streamlit and Plotly dashboards that summarize complex
+          data for real users. In this Launchpad, I’ve distilled everything I’ve learned into a practical,
+          project-driven program so you can move from “confused learner” to “job-ready AI engineer”.
+        </p>
+
+        <div class="chip-row">
+          <span class="chip"><i class="fa-solid fa-code"></i> Python &amp; SQL</span>
+          <span class="chip"><i class="fa-solid fa-brain"></i> Machine Learning</span>
+          <span class="chip"><i class="fa-solid fa-language"></i> NLP &amp; Transformers</span>
+          <span class="chip"><i class="fa-solid fa-robot"></i> RAG Chatbots (LangChain)</span>
+          <span class="chip"><i class="fa-solid fa-chart-line"></i> Dashboards &amp; Analytics</span>
+          <span class="chip"><i class="fa-solid fa-cloud-arrow-up"></i> APIs &amp; Deployment Basics</span>
+          <span class="chip"><i class="fa-solid fa-route"></i> Career Roadmapping</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm" style="font-weight:600;margin-bottom:6px;">Experience & Education</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <strong>Data Science Intern</strong>
+            <span>Developed ML models &amp; dashboards</span>
+            <ul>
+              <li>Built predictive models that improved reporting accuracy.</li>
+              <li>Automated data pipelines to reduce manual work.</li>
+              <li>Designed dashboards for non-technical stakeholders.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <strong>AI Development Trainee</strong>
+            <span>Transformers • RAG • LangChain • Vector DBs</span>
+            <ul>
+              <li>Implemented transformer-based NLP workflows.</li>
+              <li>Developed RAG chatbots using LangChain + FAISS.</li>
+              <li>Experimented with prompt engineering &amp; evaluation.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <strong>B.Tech in Information Technology</strong>
+            <span>Jabalpur Engineering College, Jabalpur (MP)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM & PROJECTS -->
+  <section id="curriculum">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Curriculum</div>
+        <h2 class="section-title">From foundations to real AI systems</h2>
+      </div>
+      <p class="section-subtitle">
+        The Launchpad is structured so that each module builds toward real portfolio projects – not just
+        notebooks and theory.
+      </p>
+    </div>
+
+    <div class="card curriculum-grid">
+      <div>
+        <div class="pill-tabs" aria-label="Curriculum tabs">
+          <button class="pill-tab active" data-tab="core">Core Curriculum</button>
+          <button class="pill-tab" data-tab="career">Career &amp; Bonus</button>
+        </div>
+
+        <div id="tab-core" class="mt-10">
+          <ul class="list">
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Week 1–2: Python &amp; Data Fundamentals</strong><br />
+                <span>
+                  Core Python, functions, OOP basics, Git, virtual environments, Jupyter, NumPy, Pandas,
+                  working with CSV/Excel, and your first exploratory data analysis.
+                </span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Week 3–4: Statistics &amp; Machine Learning</strong><br />
+                <span>
+                  Descriptive statistics, probability intuition, regression and classification models, model
+                  evaluation, metrics, feature engineering and model selection using
+                  <span class="badge-inline">scikit-learn</span>.
+                </span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Week 5–6: NLP &amp; Transformers</strong><br />
+                <span>
+                  Text preprocessing, embeddings, transformer models (T5, BERT) with Hugging Face, fine-tuning
+                  on custom data, and deploying a text summarizer as a simple web app.
+                </span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Week 7–8: RAG Chatbots &amp; LangChain</strong><br />
+                <span>
+                  Vector databases (FAISS), LangChain pipelines, document loaders, chunking strategies,
+                  retrieval-augmented generation (RAG) for PDF-QA, and adding conversation memory.
+                </span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Week 9–10: Dashboards &amp; Data Apps</strong><br />
+                <span>
+                  Building interactive dashboards using Streamlit / Plotly, connecting to CSV/SQL sources,
+                  and designing KPI views that decision-makers actually use.
+                </span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Week 11–12: Deployment &amp; Capstone</strong><br />
+                <span>
+                  Turning your models and dashboards into shareable products, API basics, deployment
+                  concepts, logging, and assembling your final capstone into a clear story for interviews.
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div id="tab-career" class="mt-10" style="display: none;">
+          <ul class="list">
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Git, Linux &amp; Cloud fundamentals</strong><br />
+                <span>
+                  Essentials of Git &amp; GitHub workflows, working with terminals, basic Linux commands, and
+                  a beginner-friendly view of cloud deployments for ML systems.
+                </span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Resume &amp; ATS optimisation</strong><br />
+                <span>
+                  How to position projects, write bullet points that resonate with recruiters, and align
+                  skills with AI/Data Science job descriptions.
+                </span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>GitHub &amp; LinkedIn polishing</strong><br />
+                <span>
+                  Structuring your GitHub profile, writing powerful READMEs, and building a LinkedIn profile
+                  that reflects your AI/ML journey and projects.
+                </span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle"></i>
+              <div>
+                <strong>Interview prep &amp; job roadmap</strong><br />
+                <span>
+                  How to talk about your projects, handle ML &amp; Python questions, and a realistic roadmap
+                  to move from “learning” to “applying for roles”.
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div id="projects">
+        <h3 class="text-sm" style="font-weight:600;margin-bottom:8px;">Portfolio projects you’ll build</h3>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-emoji">🧠</div>
+            <div class="project-title">Transformer Text Summarizer (T5)</div>
+            <div class="project-desc">
+              Fine-tune a T5 model to summarize long articles and PDFs, then ship it as a usable web app for
+              everyday reading.
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">HuggingFace</span>
+              <span class="project-tag">Transformers</span>
+              <span class="project-tag">NLP</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-emoji">🤖</div>
+            <div class="project-title">RAG Chatbot with LangChain &amp; FAISS</div>
+            <div class="project-desc">
+              Build a chatbot that answers questions from your PDFs using vector search and retrieval-augmented
+              generation.
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">LangChain</span>
+              <span class="project-tag">FAISS</span>
+              <span class="project-tag">Vector DB</span>
+              <span class="project-tag">RAG</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-emoji">📊</div>
+            <div class="project-title">Student Analytics Dashboard</div>
+            <div class="project-desc">
+              Turn raw student data into interactive dashboards that highlight performance, attendance and
+              trends for educators.
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Pandas</span>
+              <span class="project-tag">Plotly</span>
+              <span class="project-tag">Streamlit</span>
+              <span class="project-tag">Data Viz</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-emoji">🚀</div>
+            <div class="project-title">End-to-End AI Capstone</div>
+            <div class="project-desc">
+              Choose a problem, build an ML or NLP solution, wrap it in an interface, and outline a deployment
+              plan you can talk about in interviews.
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">ML</span>
+              <span class="project-tag">APIs</span>
+              <span class="project-tag">Dashboards</span>
+              <span class="project-tag">Storytelling</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI ADVISOR -->
+  <section id="ai-advisor">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">AI advisor</div>
+        <h2 class="section-title">Not sure if this course is for you?</h2>
+      </div>
+      <p class="section-subtitle">
+        Use the mini AI learning path advisor. It simulates how the cohort adapts to your level, goals and
+        available time.
+      </p>
+    </div>
+
+    <div class="card ai-grid">
+      <div>
+        <span class="ai-tag">
+          <i class="fa-solid fa-sparkles"></i>
+          AI Learning Path Advisor (demo)
+        </span>
+
+        <div class="form-grid mt-8">
+          <div>
+            <label for="level">Current level</label>
+            <select id="level">
+              <option value="absolute">Absolute Beginner (no coding yet)</option>
+              <option value="beginner" selected>Beginner with Python basics</option>
+              <option value="intermediate">Intermediate (done some ML)</option>
+            </select>
+          </div>
+          <div>
+            <label for="goal">Main goal</label>
+            <select id="goal">
+              <option value="job" selected>Get a data/AI job</option>
+              <option value="upskill">Upskill in current role</option>
+              <option value="freelance">Freelancing / side income</option>
+            </select>
+          </div>
+          <div>
+            <label for="time">Time per week (hours)</label>
+            <input id="time" type="number" min="2" max="60" value="8" />
+          </div>
+          <div>
+            <label for="background">Your background (optional)</label>
+            <input id="background" type="text" placeholder="E.g., B.Tech IT student, working professional" />
+          </div>
+        </div>
+
+        <button class="btn btn-outline mt-8" type="button" onclick="generatePlan()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          Generate my learning path
+        </button>
+
+        <div id="aiPlan" class="ai-output mt-6">
+          <strong>Tip:</strong> Pick your current level and goal, then click “Generate my learning path” to
+          see how the Launchpad fits your journey.
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm" style="font-weight:600;margin-bottom:6px;">How the course adapts to you</h3>
+        <div class="ai-chat-bubble mt-6">
+          <strong>Beginners:</strong> get extra support on Python, debugging and thinking in code before
+          diving into ML.
+        </div>
+        <div class="ai-chat-bubble mt-6">
+          <strong>Intermediate learners:</strong> skip basic loops and focus on better models, NLP,
+          transformers, RAG and deployment discussions.
+        </div>
+        <div class="ai-chat-bubble mt-6">
+          <strong>Everyone:</strong> finishes with a GitHub portfolio, a clear roadmap, and stories you can
+          confidently talk about in interviews or meetings.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE -->
+  <section id="youtube">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">YouTube</div>
+        <h2 class="section-title">Learn with Rohit on YouTube – @latestgyan4005</h2>
+      </div>
+      <p class="section-subtitle">
+        Follow Rohit’s channel for free lessons on Python, AI, Data Science and career guidance – in a
+        friendly, beginner-inclusive style.
+      </p>
+    </div>
+
+    <div class="card youtube-grid">
+      <div>
+        <p class="text-sm">
+          On <span class="highlight">@latestgyan4005</span>, I share practical videos that help you build
+          confidence with Python, understand Data Science roadmaps, and see how real AI projects come
+          together. Use the channel to strengthen your basics, revise tricky concepts and stay motivated
+          while you learn.
+        </p>
+
+        <div class="yt-cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://youtube.com/@latestgyan4005?si=IJ7pDyuvdyFijpYE"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-youtube"></i>
+            Visit Channel &amp; Subscribe
+          </a>
+          <span class="yt-badge">
+            <i class="fa-solid fa-bell"></i>
+            Turn on notifications for weekly AI videos
+          </span>
+        </div>
+
+        <p class="text-xs text-muted mt-8">
+          When you join the Launchpad, you’ll also get private playlists and curated watchlists that map
+          directly to the weekly modules.
+        </p>
+      </div>
+
+      <div>
+        <div class="yt-card-grid">
+          <div class="yt-card" onclick="openYouTube()">
+            <div class="yt-thumb">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <div class="yt-title">Python for Absolute Beginners (in Hindi)</div>
+            <div class="yt-meta">Start coding even if you’ve never written a line before.</div>
+          </div>
+          <div class="yt-card" onclick="openYouTube()">
+            <div class="yt-thumb">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <div class="yt-title">Data Science Roadmap 2026</div>
+            <div class="yt-meta">Understand what skills actually matter for fresher roles.</div>
+          </div>
+          <div class="yt-card" onclick="openYouTube()">
+            <div class="yt-thumb">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <div class="yt-title">Build Your First AI Project</div>
+            <div class="yt-meta">See how to go from idea to working demo step by step.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Social proof</div>
+        <h2 class="section-title">What learners say</h2>
+      </div>
+      <p class="section-subtitle">
+        Placeholder testimonials to show how the Launchpad will eventually be supported by real learner stories.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="avatar">A</div>
+            <div>
+              <div class="testimonial-name">Aditya Sharma</div>
+              <div class="testimonial-role">Final-year B.Tech student</div>
+            </div>
+          </div>
+          <div class="stars">
+            ★★★★★
+          </div>
+          <p class="text-sm">
+            “I used to be scared of ML, but Rohit’s way of breaking down projects into simple steps made me
+            actually enjoy experimenting with models and dashboards.”
+          </p>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="avatar">S</div>
+            <div>
+              <div class="testimonial-name">Sneha Verma</div>
+              <div class="testimonial-role">Non-CS background</div>
+            </div>
+          </div>
+          <div class="stars">
+            ★★★★★
+          </div>
+          <p class="text-sm">
+            “The focus on real projects instead of just theory helped me finally understand how AI fits into
+            actual products. The RAG chatbot project was a game changer for me.”
+          </p>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="avatar">R</div>
+            <div>
+              <div class="testimonial-name">Rahul Gupta</div>
+              <div class="testimonial-role">Working professional</div>
+            </div>
+          </div>
+          <div class="stars">
+            ★★★★★
+          </div>
+          <p class="text-sm">
+            “I joined to upskill, but I ended up with a much clearer roadmap for AI roles. The mix of coding,
+            dashboards and communication practice was exactly what I needed.”
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENROLL / CONTACT -->
+  <section id="enroll">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Enroll</div>
+        <h2 class="section-title">Ready to start your AI &amp; Data journey?</h2>
+      </div>
+      <p class="section-subtitle">
+        Share a few details and you’ll receive information about the next cohort, orientation session and
+        how to secure your seat.
+      </p>
+    </div>
+
+    <div class="card contact-grid">
+      <div>
+        <form onsubmit="handleLead(event)">
+          <div class="form-grid">
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" required placeholder="Rohit Kumar" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="phone">WhatsApp Number</label>
+              <input id="phone" type="tel" required placeholder="+91-XXXXXXXXXX" />
+            </div>
+            <div>
+              <label for="city">City</label>
+              <input id="city" placeholder="Jabalpur, Bangalore, Pune..." />
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <label for="journey">Where are you in your learning journey?</label>
+            <textarea
+              id="journey"
+              placeholder="Tell me briefly about your background, what you’ve tried so far, and your goals..."
+            ></textarea>
+          </div>
+
+          <button class="btn btn-primary mt-8" type="submit">
+            Submit &amp; Get Orientation Details
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <p class="text-xs text-muted mt-8" id="leadStatus">
+            Your details are safe and will only be used for course-related communication.
+          </p>
+        </form>
+      </div>
+
+      <aside aria-label="Contact details">
+        <h3 class="text-sm" style="font-weight:600;margin-bottom:8px;">Connect with Rohit</h3>
+        <ul class="contact-list">
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            Jabalpur, Madhya Pradesh, India
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:rohitmehra.ggh@gmail.com">rohitmehra.ggh@gmail.com</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone"></i>
+            <a href="tel:+919893983586">+91-9893983586</a>
+          </li>
+          <li>
+            <i class="fa-brands fa-linkedin"></i>
+            <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn (add your link)</a>
+          </li>
+          <li>
+            <i class="fa-brands fa-github"></i>
+            <a href="#" target="_blank" rel="noopener noreferrer">GitHub (add your link)</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-globe"></i>
+            <a href="#" target="_blank" rel="noopener noreferrer">Portfolio (add your link)</a>
+          </li>
+        </ul>
+
+        <p class="text-xs text-muted mt-8">
+          Once enrolled, you’ll also receive guidance on improving your resume, GitHub and LinkedIn so your
+          profile matches your new AI &amp; Data skills.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Rohit Kumar • AI &amp; Data Science Launchpad</span>
+    <span>Built with AI, Python, and a lot of coffee.</span>
+  </footer>
+</main>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }
+
+  // Curriculum tab switching
+  const tabButtons = document.querySelectorAll(".pill-tab");
+  const tabCore = document.getElementById("tab-core");
+  const tabCareer = document.getElementById("tab-career");
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const tab = btn.dataset.tab;
+      if (tab === "core") {
+        tabCore.style.display = "block";
+        tabCareer.style.display = "none";
+      } else {
+        tabCore.style.display = "none";
+        tabCareer.style.display = "block";
+      }
+    });
+  });
+
+  // AI advisor logic
+  function generatePlan() {
+    const level = document.getElementById("level").value;
+    const goal = document.getElementById("goal").value;
+    const time = parseInt(document.getElementById("time").value || "0", 10);
+    const background = document.getElementById("background").value.trim();
+    const out = document.getElementById("aiPlan");
+
+    let intro = "";
+    let body = "";
+    let timeTip = "";
+
+    if (level === "absolute") {
+      intro =
+        "You’re starting your AI journey from absolute zero, which is completely okay — the Launchpad is built with this in mind.";
+      body =
+        "For the first 3–4 weeks, you’ll spend extra time with Python, basic logic building, and data fundamentals. Rohit’s examples and exercises will make sure you’re comfortable writing and debugging code before you touch advanced ML.";
+    } else if (level === "beginner") {
+      intro =
+        "You already know a bit of Python, which gives you a strong head start for the program.";
+      body =
+        "We can move faster through the basics and let you quickly get into ML, NLP and dashboards. You’ll be encouraged to push 2–3 mini projects to GitHub within the first month so your progress is visible.";
+    } else {
+      intro =
+        "You’ve already done some ML, so this Launchpad will act as a force multiplier for you.";
+      body =
+        "We’ll focus less on syntax and more on building better models, understanding trade-offs, working with transformers, RAG chatbots and turning your projects into interview-ready stories.";
+    }
+
+    if (!isNaN(time) && time > 0) {
+      if (time < 5) {
+        timeTip =
+          "With under 5 hours per week, expect slower progress. Focus on attending live sessions, watching critical recordings, and finishing at least the main weekly assignment.";
+      } else if (time <= 10) {
+        timeTip =
+          "With 6–10 hours per week, you can comfortably follow the planned pace, finish all assignments and ship each core project on time.";
+      } else {
+        timeTip =
+          "With more than 10 hours per week, you can go beyond the cohort pace, explore extra datasets, attempt stretch goals for each project, and polish your GitHub profile aggressively.";
+      }
+    }
+
+    if (goal === "job") {
+      body +=
+        " Since your primary goal is a job, we’ll pay special attention to how your projects appear on your resume, how you explain them in interviews and how your GitHub and LinkedIn signal your AI/ML skills.";
+    } else if (goal === "upskill") {
+      body +=
+        " Because you’re upskilling for your current role, we’ll map the projects to scenarios you can talk about at work, so you can demonstrate impact quickly.";
+    } else {
+      body +=
+        " For freelancing and side income, we’ll emphasize building demo-ready apps and dashboards that you can showcase to potential clients or use as templates.";
+    }
+
+    let bgNote = "";
+    if (background) {
+      bgNote =
+        ' Based on your background (“' +
+        background +
+        '”), Rohit can suggest which projects or modules to lean into more so the course feels directly relevant to your next step.';
+    }
+
+    out.innerHTML =
+      "<strong>Your personalized path:</strong><br><br>" +
+      intro +
+      "<br><br>" +
+      body +
+      "<br><br><strong>Time management insight:</strong> " +
+      timeTip +
+      "<br><br><strong>Extra note:</strong>" +
+      bgNote;
+  }
+
+  // YouTube cards click
+  function openYouTube() {
+    window.open(
+      "https://youtube.com/@latestgyan4005?si=IJ7pDyuvdyFijpYE",
+      "_blank",
+      "noopener"
+    );
+  }
+
+  // Fake lead handler
+  function handleLead(e) {
+    e.preventDefault();
+    const status = document.getElementById("leadStatus");
+    status.textContent =
+      "Thank you! Your details are captured in this demo. Please contact Rohit on email or WhatsApp to confirm your seat and receive the orientation + payment link.";
+    status.style.color = "#22c55e";
+  }
+
+  // Year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
